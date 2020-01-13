@@ -63,7 +63,7 @@
 }
 </pre></code>
 + app_config_name: 跟踪项名称（一般应该与跟踪项配置文件内的名称保持一致）
-+ app_config_uuid: 跟踪项配置唯一识别码(UUID v4，使用 [Online UUID Generator](uuidgenerator.net) 生成)
++ app_config_uuid: 跟踪项配置唯一识别码(UUID v4，使用 [Online UUID Generator](https://www.uuidgenerator.net) 生成)
 + app_config_file_name: 跟踪项配置文件的文件名（软件会根据该文件名在 rules/apps 目录下寻找同名配置文件）
 ## hub_list
 该节点下包含所有收录的软件源
@@ -77,5 +77,5 @@
 }
 </pre></code>
 + hub_config_name: 软件源名称（一般应该与软件源配置文件内的名称保持一致）
-+ hub_config_uuid: 软件源配置唯一识别码(UUID v4，使用 [Online UUID Generator](uuidgenerator.net) 生成)
++ hub_config_uuid: 软件源配置唯一识别码(UUID v4，使用 [Online UUID Generator](https://www.uuidgenerator.net) 生成)
 + hub_config_file_name: 软件源配置文件的文件名（软件会根据该文件名在 rules/hub 目录下寻找同名配置文件）
