@@ -1,8 +1,12 @@
 **自定义源的功能实现依赖 [Rhino](https://github.com/mozilla/rhino)**
+
 > 如果你遇到了问题，请查阅 [Rhino 官方文档](https://developer.mozilla.org/zh-CN/docs/Mozilla/Projects/Rhino/Documentation)，其中包括了 官方设计理念和一些你可能感兴趣的重要的细节（[Rhino 语法支持表](https://mozilla.github.io/rhino/compat/engines.html)），同时也欢迎联系我们。
+
 # 示例代码
+
 以 应用汇 软件源为例：
-<pre><code>
+
+```js
 var userAgent =
   "Mozilla/5.0 (X11; Linux x86_64; rv:67.0) Gecko/20100101 Firefox/67.0";
 function getDefaultName() {
@@ -46,49 +50,71 @@ function getReleaseDownload(releaseNum) {
   releaseDownload.put(releaseDownloadName, releaseDownloadUrl);
   return releaseDownload.toString();
 }
-</code></pre>
+```
+
 # 基本解析
+
 ## 结构要求
 
-<pre><code>
+```text
 JS 脚本结构必须包括：
+
     getDefaultName
     getReleaseNum
     getVersionNumber
     getReleaseDownload
-</pre></code>
+```
+
 ## 调用的接口函数
+
 ### getDefaultName
-获取默认名称。  
+
+获取默认名称。
+
 > 输入：无  
 > 输出：String（字符串）  
-说明：假如用户添加跟踪项时未设置名称，将会使用该项以获取默认名称。
+> 说明：假如用户添加跟踪项时未设置名称，将会使用该项以获取默认名称。
+
 ### getReleaseNum
-获取发布的所有版本的个数。  
+
+获取发布的所有版本的个数。
+
 > 输入：无  
 > 输出：Int（整数）  
-说明：比如：一个软件发布了两个版本（0.1, 0.2），那么应该返回2。如果该函数返回 0，则表示获取更新数据失败。
+> 说明：比如：一个软件发布了两个版本（0.1, 0.2），那么应该返回 2。如果该函数返回 0，则表示获取更新数据失败。
+
 ### getVersionNumber
+
 获取某个特定的版本号。
+
 > 输入：Int（整数）  
 > 输出：String（整数）  
-说明：比如：一个软件发布了两个版本（0.1, 0.2）。我们通过 getReleaseNum 函数获取到返回值2，如果我们向该函数输入 0，则返回0.2，输入1，则返回0.1。返回值应该递减（0.2，0.1），而非递增（0.1，0.2），输入 0 时，必须返回最新版本号。
+> 说明：比如：一个软件发布了两个版本（0.1, 0.2）。我们通过 getReleaseNum 函数获取到返回值 2，如果我们向该函数输入 0，则返回 0.2，输入 1，则返回 0.1。返回值应该递减（0.2，0.1），而非递增（0.1，0.2），输入 0 时，必须返回最新版本号。
+
 ### getReleaseDownload
+
 获取某个版本的文件下载链接。
+
 > 输入：Int（整数）  
 > 输出：String（JSONObject 转换的字符串）  
-说明：例如：输入0，代表获取最新版本号所对应的文件，此时有两个文件，第一个文件名为： UpgradeAll_1，下载链接为：www.example.com/1；第二个文件为 UpgradeAll_2，下载链接为：www.example.com/2。那么该函数应该返回{“UpgradeAll_1”: “www.example.com/1”, “UpgradeAll_2”: “www.example.com/2”}。
+> 说明：例如：输入 0，代表获取最新版本号所对应的文件，此时有两个文件，第一个文件名为： UpgradeAll_1，下载链接为：www.example.com/1；第二个文件为 UpgradeAll_2，下载链接为：www.example.com/2。那么该函数应该返回{“UpgradeAll_1”: “www.example.com/1”, “UpgradeAll_2”: “www.example.com/2”}。
+
 ## 预置函数
+
 UpgradeAll 目前提供了一些 API，以函数的形式提供。
+
 ### 打印日志（Log）
-+ Log.v(String msg)
-+ Log.d(String msg)
-+ Log.i(String msg)
-+ Log.w(String msg)
-+ Log.e(String msg)
+
+- Log.v(String msg)
+- Log.d(String msg)
+- Log.i(String msg)
+- Log.w(String msg)
+- Log.e(String msg)
+
 > 输入：字符串  
 > 输出：无
-<pre>
+
+```text
 优先级是以下值之一：
 
     V — 详细（最低优先级）
@@ -96,34 +122,52 @@ UpgradeAll 目前提供了一些 API，以函数的形式提供。
     I — 信息
     W — 警告
     E — 错误
-</pre>
+```
+
 ### 爬虫工具（JSUtils）
+
 #### Json
+
 因为 Rhino 对于 Json 支持有限，UpgradeAll 提供了 Json 接口。  
 JSUtils.getJSONObject()
+
 > 输入：无  
 > 输出：JSONObject
+
 #### JSUtils.getJSONObject(String jsonString)
+
 > 输出：JSONObject 字符串  
 > 输出：JSONObject
+
 #### JSUtils.getJSONArray()
+
 > 输入：无  
 > 输出：JSONArray
+
 #### JSUtils.getJSONArray(String jsonString)
+
 > 输入：JSONArray 字符串  
 > 输出：JSONArray
+
 #### JSUtils.getHttpResponse(String URL)
-OkHttp 支持（获取访问网址返回的数据，例如Github API）
-> 输入：网址字符串（需带有HTTP等响应协议，例如：https://github.com ）  
+
+OkHttp 支持（获取访问网址返回的数据，例如 Github API）
+
+> 输入：网址字符串（需带有 HTTP 等响应协议，例如：<https://github.com>）  
 > 输出：网站返回的字符串数据。
+
 #### JSUtils.selNByJsoupXpath(String userAgent, String URL, String xpath)
-Jsoup 支持（模拟浏览器访问网址，并使用Xpath获取网页中的数据）
-> 输入：userAgent（用户代理，用于伪装浏览器）URL（访问的网址）xpath（Xpath规则）  
-> 输出：字符串（访问网页后，通过Xpath获取到的网页的数据）
+
+Jsoup 支持（模拟浏览器访问网址，并使用 Xpath 获取网页中的数据）
+
+> 输入：userAgent（用户代理，用于伪装浏览器）URL（访问的网址）xpath（Xpath 规则）  
+> 输出：字符串（访问网页后，通过 Xpath 获取到的网页的数据）
+
 # Rhino 特性解释及编程细节
+
 > Rhino 是 Mozilla 开发的 JS 解释器，与众多 node.js 衍生库不同，它采用 Java 语言，而非 C++。大幅减少体积，并采用即时编译技术，加快重复使用的 JS 脚本运行速度。  
-目前（2019-07-29）它尚不完善，不支持某些 JS 语法，例如：Class 关键词，Json 支持。  
-但它可以直接调用JAVA库，并其语法与 Java 无异。  
-例如创建JSONObject之后可以使用put，get函数，也可以捕捉产生的错误。  
+> 目前（2019-07-29）它尚不完善，不支持某些 JS 语法，例如：Class 关键词，Json 支持。  
+> 但它可以直接调用 JAVA 库，并其语法与 Java 无异。  
+> 例如创建 JSONObject 之后可以使用 put，get 函数，也可以捕捉产生的错误。
 
 特性详见：[Rhino 开发者文档](https://developer.mozilla.org/en-US/docs/Mozilla/Projects/Rhino/Scripting_Java)
