@@ -13,7 +13,7 @@ Welcome to the UpgradeAll-rules wiki!
 ### issues
 开启一个 issues，附上你的跟踪项 JSON 配置或者软件源 JSON 配置和软件源 JS 脚本,并明确告知我们你希望提交给云端仓库
 ### Pull requests（处理速度更快）
-Fork 本仓库并修改相关文件，然后向 master 分支开启一个合并请求
+Fork 本仓库并修改相关文件，然后向 master 分支开启一个合并请求  
 请确认：
 + 如果你修改/新增跟踪项配置（你至少需要检查/修改 rules/rules_list.json 与 rules/apps 中的内容）
 + 如果你修改/新增软件源配置（你至少需要检查/修改 rules/rules_list.json、rules/hub 与 rules/hub/js 中的内容）
