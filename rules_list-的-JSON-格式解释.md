@@ -42,7 +42,7 @@
   ]
 }
 </code></pre>
-# 字段解释
+# 节点解释
 ## app_list_raw_url
 用于指定软件获取云端配置时使用的分支  
 软件内部会根据其下的 app_list_raw_url 和 hub_list_raw_url，以 Github 的规则组合成 **raw 地址**
