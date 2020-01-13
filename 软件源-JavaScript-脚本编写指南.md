@@ -114,7 +114,7 @@ JSUtils.getJSONObject()
 > 输出：JSONArray
 #### JSUtils.getHttpResponse(String URL)
 OkHttp 支持（获取访问网址返回的数据，例如Github API）
-> 输入：网址字符串（需带有HTTP等响应协议，例如：https://github.com）  
+> 输入：网址字符串（需带有HTTP等响应协议，例如：https://github.com ）  
 > 输出：网站返回的字符串数据。
 #### JSUtils.selNByJsoupXpath(String userAgent, String URL, String xpath)
 Jsoup 支持（模拟浏览器访问网址，并使用Xpath获取网页中的数据）
