@@ -11,7 +11,7 @@ Welcome to the UpgradeAll-rules wiki!
 ## 贡献规则
 无论你选择何种方式，我们都将即时处理
 ### issues
-开启一个 issues，附上你的跟踪项 JSON 配置或者软件源 JSON 配置和软件源 JS 脚本,并明确告知我们你希望提交给云端仓库
+开启一个 issues，附上你的跟踪项 JSON 配置或者软件源 JSON 配置和软件源 JS 脚本,并明确告知我们你希望提交你的配置给云端仓库
 ### Pull requests（处理速度更快）
 Fork 本仓库并修改相关文件，然后向 master 分支开启一个合并请求  
 请确认：
