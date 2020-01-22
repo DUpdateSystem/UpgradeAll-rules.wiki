@@ -1,7 +1,6 @@
-Welcome to the UpgradeAll-rules wiki!  
-首先，**非常感谢**你考虑为 UpgradeAll 贡献帮助。正是你这样的人使 UpgradeAll 成为一个很棒的工具。
 
-通过该文档，你可以全面了解/学习 UpgradeAll 项目的规则组织/编写方式
+### 首先，**非常感谢**你考虑为 UpgradeAll 贡献帮助。
+### 正是你这样的人使 UpgradeAll 成为一个很棒的工具。通过该文档，你可以全面了解/学习 UpgradeAll 项目的规则组织/编写方式
 
 ## 如何阅读
 
