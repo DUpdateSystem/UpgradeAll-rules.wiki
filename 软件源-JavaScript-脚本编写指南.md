@@ -175,7 +175,7 @@ JS 脚本结构必须包括：
 > 说明：Json数据中需要包含:
 **应用名称、应用版本、下载链接**
 
-[ getReleaseInfo 详细说明 ](getReleaseInfo 详细说明)
+> [ getReleaseInfo 详细说明  ](https://github.com/DUpdateSystem/UpgradeAll-rules/wiki/getReleaseInfo-%E8%AF%A6%E7%BB%86%E8%AF%B4%E6%98%8E)
 
 
 ## 预置函数
