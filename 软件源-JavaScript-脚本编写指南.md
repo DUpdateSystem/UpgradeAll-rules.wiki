@@ -146,10 +146,12 @@ function getDefaultName() {
 ## 结构要求
 
 ```text
+
 JS 脚本结构必须包括：
 
     getDefaultName
     getReleaseInfo
+
 ```
 
 ## 调用的接口函数
@@ -159,32 +161,22 @@ JS 脚本结构必须包括：
 获取默认名称。
 
 > 输入：无  
-> 输出： 
+> 输出：Java可变数组
 > 说明：假如用户添加跟踪项时未设置名称，将会使用该项以获取默认名称。
 
-### getReleaseNum
+### getReleaseInfo
 
-获取发布的所有版本的个数。
+从**UpgradeAll 1.1.1**开始，提供此函数。
 
-> 输入：无  
-> 输出：Int（整数）  
-> 说明：比如：一个软件发布了两个版本（0.1, 0.2），那么应该返回 2。如果该函数返回 0，则表示获取更新数据失败。
+此函数供开发者提供Json数据,返回给应用。
 
-### getVersionNumber
+> 要求输出：Json数据
 
-获取某个特定的版本号。
+> 说明：Json数据中需要包含:
+**应用名称、应用版本、下载链接**
 
-> 输入：Int（整数）  
-> 输出：String（整数）  
-> 说明：比如：一个软件发布了两个版本（0.1, 0.2）。我们通过 getReleaseNum 函数获取到返回值 2，如果我们向该函数输入 0，则返回 0.2，输入 1，则返回 0.1。返回值应该递减（0.2，0.1），而非递增（0.1，0.2），输入 0 时，必须返回最新版本号。
+[ getReleaseInfo 详细说明 ]
 
-### getReleaseDownload
-
-获取某个版本的文件下载链接。
-
-> 输入：Int（整数）  
-> 输出：String（JSONObject 转换的字符串）  
-> 说明：例如：输入 0，代表获取最新版本号所对应的文件，此时有两个文件，第一个文件名为： UpgradeAll_1，下载链接为：www.example.com/1；第二个文件为 UpgradeAll_2，下载链接为：www.example.com/2。那么该函数应该返回{“UpgradeAll_1”: “www.example.com/1”, “UpgradeAll_2”: “www.example.com/2”}。
 
 ## 预置函数
 
@@ -198,10 +190,12 @@ UpgradeAll 目前提供了一些 API，以函数的形式提供。
 - Log.w(String msg)
 - Log.e(String msg)
 
+
 > 输入：字符串  
 > 输出：无
 
 ```text
+
 优先级是以下值之一：
 
     V — 详细（最低优先级）
@@ -209,6 +203,7 @@ UpgradeAll 目前提供了一些 API，以函数的形式提供。
     I — 信息
     W — 警告
     E — 错误
+
 ```
 
 ### 爬虫工具（JSUtils）
@@ -229,11 +224,6 @@ JSUtils.getJSONObject()
 #### JSUtils.getJSONArray()
 
 > 输入：无  
-> 输出：JSONArray
-
-#### JSUtils.getJSONArray(String jsonString)
-
-> 输入：JSONArray 字符串  
 > 输出：JSONArray
 
 #### JSUtils.getHttpResponse(String URL)
