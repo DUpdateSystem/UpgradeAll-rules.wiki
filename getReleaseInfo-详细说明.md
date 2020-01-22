@@ -88,7 +88,7 @@ function jsonstring(App_name,version_array,url_array,change){
     //版本号，需要注意前面为什么加一个空字符。也就是:""
     //因为使用Xpath爬取的数据里面可能有特殊字符或者是空字符串
     //""就代表着使用Java的toString方法，强行转换成字符串
-    //如果有提升Json Type错误，应该注意查看是否有进行强转
+    //如果有提示Json Type错误，应该注意查看是否有进行强转
     //这也是我经常犯得错误
     data["version_number"] = "" + version_array.get(i);
     //更新日志
