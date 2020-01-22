@@ -79,7 +79,7 @@ function jsonstring(App_name,version_array,url_array,change){
     //定义assets中的大括号
     var asset = {};
     //我们把应用名称加入到Json数据中,需要注意这里如果出错请修改成
-    //asset["name"] = "["" + App_name.get(i);
+    //asset["name"] = "" + App_name.get(i);
     asset["name"] = "[" + App_name.get(i) + "]" + version_array.get(i);
     //加入下载链接
     asset["download_url"] = "" + url_array.get(i);
