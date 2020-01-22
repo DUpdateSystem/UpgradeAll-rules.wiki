@@ -175,7 +175,7 @@ JS 脚本结构必须包括：
 > 说明：Json数据中需要包含:
 **应用名称、应用版本、下载链接**
 
-[ getReleaseInfo 详细说明 ]
+[ getReleaseInfo 详细说明 ](getReleaseInfo 详细说明)
 
 
 ## 预置函数
