@@ -1,0 +1,1 @@
+### [阅读下一章: rules_list 的 JSON 格式解释](https://github.com/DUpdateSystem/UpgradeAll-rules/wiki/rules_list-%E7%9A%84-JSON-%E6%A0%BC%E5%BC%8F%E8%A7%A3%E9%87%8A)
